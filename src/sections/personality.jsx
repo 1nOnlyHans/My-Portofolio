@@ -69,6 +69,8 @@ function Column({ title, items, Icon, tone }) {
 }
 
 // fanned deck: cards pivot around the centre card; hover (sm+) or focus spreads them
+const FEATURED = 0; // index in `proof` of the raised highlight card
+
 function ProofDeck() {
   const [open, setOpen] = useState(null);
   const step = (d) => setOpen((open + d + proof.length) % proof.length);
@@ -78,15 +80,16 @@ function ProofDeck() {
     <>
       <ul
         aria-label="Assessment screenshots"
-        className="group/deck relative mx-auto mt-8 h-64 max-w-3xl [--rot:6deg] [--step:2.25rem] sm:h-80 sm:[--step:4rem] sm:hover:[--rot:3deg] sm:hover:[--step:7rem] sm:focus-within:[--rot:3deg] sm:focus-within:[--step:7rem]"
+        className="group/deck mx-auto mt-6 flex max-w-3xl snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-5 pt-5 sm:relative sm:mt-20 sm:block sm:h-80 sm:snap-none sm:overflow-visible sm:p-0 sm:[--rot:6deg] sm:[--step:4rem] sm:hover:[--rot:3deg] sm:hover:[--step:7rem] sm:focus-within:[--rot:3deg] sm:focus-within:[--step:7rem]"
       >
         {proof.map(({ label, src }, i) => (
           <li
             key={label}
-            className="absolute left-1/2 top-0 -ml-[5.5rem] w-44 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-20 focus-within:z-20 motion-reduce:transition-none sm:-ml-[7rem] sm:w-56"
+            className="w-52 shrink-0 snap-center transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:z-20 focus-within:z-20 motion-reduce:transition-none sm:absolute sm:left-1/2 sm:top-0 sm:-ml-[7rem] sm:w-56 sm:[transform:var(--t)]"
             style={{
               zIndex: i,
-              transform: `translateX(calc(${i - mid} * var(--step))) rotate(calc(${i - mid} * var(--rot))) translateY(var(--lift, 0px))`,
+              // featured card floats higher (lift on screen axis, same size, keeps its place in the stack so it never covers neighbours)
+              "--t": `translateY(${i === FEATURED ? "-3.5rem" : "0px"}) translateX(calc(${i - mid} * var(--step))) rotate(calc(${i - mid} * var(--rot)))`,
               transformOrigin: "50% 120%",
             }}
           >
@@ -94,13 +97,13 @@ function ProofDeck() {
               type="button"
               onClick={() => setOpen(i)}
               aria-label={`Open screenshot: ${label}`}
-              className="group block w-full cursor-zoom-in border border-border bg-background p-2 text-left transition-transform duration-300 hover:-translate-y-3 focus-visible:-translate-y-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none"
+              className={`group block w-full cursor-zoom-in border bg-background p-2 text-left ${i === FEATURED ? "border-accent shadow-[0_18px_40px_-12px_rgba(0,0,0,0.6)]" : "border-border"} transition-transform duration-300 hover:-translate-y-3 focus-visible:-translate-y-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none`}
             >
               <span className="block aspect-[4/3] overflow-hidden bg-secondary">
                 <img src={src} alt="" loading="lazy" className="size-full object-cover object-top" />
               </span>
               <span
-                className="mt-2 block text-[0.7rem] uppercase tracking-widest text-muted-foreground transition-colors group-hover:text-accent"
+                className={`mt-2 block text-[0.7rem] uppercase tracking-widest transition-colors group-hover:text-accent ${i === FEATURED ? "text-accent" : "text-muted-foreground"}`}
                 style={mono}
               >
                 {String(i + 1).padStart(2, "0")} / {label}
