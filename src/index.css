@@ -310,6 +310,22 @@ html.theme-wipe *:not([role="switch"], [role="switch"] *) {
   transition: none !important;
 }
 
+/* custom cursor: soft rounded arrow, ink on paper / bone on night, gold over
+   anything clickable. Native cursor (no JS lag); class set in main.jsx for
+   visitor pages. Text fields and zoom/text utilities keep their own cursors. */
+html.custom-cursor {
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 28 28'%3E%3Cpath d='M5 4 23 11.5 14.6 14.6 11.5 23Z' fill='%23f8f7f4' stroke='%23f8f7f4' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M5 4 23 11.5 14.6 14.6 11.5 23Z' fill='%2318181a' stroke='%2318181a' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2;
+  --cursor-hover: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 28 28'%3E%3Cpath d='M5 4 23 11.5 14.6 14.6 11.5 23Z' fill='%2318181a' stroke='%2318181a' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M5 4 23 11.5 14.6 14.6 11.5 23Z' fill='%23d4a853' stroke='%23d4a853' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2;
+  cursor: var(--cursor), auto;
+}
+html.custom-cursor.dark {
+  --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 28 28'%3E%3Cpath d='M5 4 23 11.5 14.6 14.6 11.5 23Z' fill='%23111110' stroke='%23111110' stroke-width='5' stroke-linejoin='round'/%3E%3Cpath d='M5 4 23 11.5 14.6 14.6 11.5 23Z' fill='%23f0ede8' stroke='%23f0ede8' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 3 2;
+}
+html.custom-cursor
+  :is(a, button, [role="button"], [role="switch"], label, summary, select, .cursor-pointer):not(.cursor-zoom-in, :disabled) {
+  cursor: var(--cursor-hover), pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

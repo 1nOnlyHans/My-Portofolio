@@ -127,7 +127,9 @@ const builtins = {
 };
 
 function go(id) {
-  document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  const el = document.getElementById(id);
+  if (el && window.__lenis) window.__lenis.scrollTo(el, { offset: -72 });
+  else el?.scrollIntoView({ behavior: "smooth" });
   return `Scrolling to ${id}...`;
 }
 
